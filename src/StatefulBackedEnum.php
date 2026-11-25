@@ -4,9 +4,11 @@ namespace Grifart\Stateful;
 
 /**
  * @phpstan-require-implements \BackedEnum
+ * @phpstan-require-implements Stateful
  */
 trait StatefulBackedEnum
 {
+	#[\Override]
 	public function _getState(): State
 	{
 		return StateBuilder::from($this)
@@ -16,6 +18,7 @@ trait StatefulBackedEnum
 			->build();
 	}
 
+	#[\Override]
 	public static function _fromState(State $state): static
 	{
 		$state->ensureVersion(1);
