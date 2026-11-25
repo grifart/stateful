@@ -115,9 +115,6 @@ final class SerializerList implements Serializer
 		}
 
 		$returnTypeReflection = $fnR->getReturnType();
-		if ($returnTypeReflection === NULL) {
-			throw ClosureExternalSerializerException::doesNotSpecifyReturnType($fnR);
-		}
 		if ($returnTypeReflection->allowsNull()) {
 			throw ClosureExternalSerializerException::canReturnNull($fnR);
 		}
