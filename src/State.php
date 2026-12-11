@@ -7,8 +7,14 @@
 namespace Grifart\Stateful;
 
 use Ds\Hashable;
+use Ds\Key;
 use function Interop\EqualableUtils\equals;
 
+if (interface_exists(Key::class)) {
+	interface DsKey extends Key {}
+} else {
+	interface DsKey extends Hashable {}
+}
 
 /**
  * Represent internal object state of given object.
@@ -19,7 +25,7 @@ use function Interop\EqualableUtils\equals;
  * @implements \ArrayAccess<string, mixed>
  * @implements \Iterator<string, mixed>
  */
-final class State implements \ArrayAccess, \Countable, \Iterator, Hashable
+final class State implements \ArrayAccess, \Countable, \Iterator, DsKey
 {
 
 	//<editor-fold desc="Named constructors">
@@ -409,7 +415,7 @@ final class State implements \ArrayAccess, \Countable, \Iterator, Hashable
 	}
 
 
-	public function hash()
+	public function hash(): mixed
 	{
 		throw new \LogicException('Object state cannot act as an hash key');
 	}
