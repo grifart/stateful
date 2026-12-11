@@ -14,7 +14,7 @@
 	},
 
 	"require": {
-		"php": "^8.2",
+		"php": "^8.4",
 		"ext-ds": "^1.0",
 		"grifart/comparable-polyfill": "^1.0",
 		"grifart/equalable-utils": "^1.0"

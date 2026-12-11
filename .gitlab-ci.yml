@@ -13,14 +13,6 @@ stages:
     paths:
       - vendor/
 
-install.php82:
-  extends: .install
-  image: grifart/php8.2-with-all-modules-and-various-tools
-
-install.php83:
-  extends: .install
-  image: grifart/php8.3-with-all-modules-and-various-tools
-
 install.php84:
   extends: .install
   image: grifart/php8.4-with-all-modules-and-various-tools
@@ -29,22 +21,16 @@ install.php85:
   extends: .install
   image: grifart/php8.5-with-all-modules-and-various-tools
 
+install.php86:
+  extends: .install
+  image: grifart/php8.6-with-all-modules-and-various-tools
+
 
 .test:
   stage: test
   interruptible: true
   script:
     - composer run tester
-
-test.php82:
-  extends: .test
-  image: grifart/php8.2-with-all-modules-and-various-tools
-  dependencies: [ install.php82 ]
-
-test.php83:
-  extends: .test
-  image: grifart/php8.3-with-all-modules-and-various-tools
-  dependencies: [ install.php83 ]
 
 test.php84:
   extends: .test
@@ -56,16 +42,21 @@ test.php85:
   image: grifart/php8.5-with-all-modules-and-various-tools
   dependencies: [ install.php85 ]
 
+test.php86:
+  extends: .test
+  image: grifart/php8.6-with-all-modules-and-various-tools
+  dependencies: [ install.php86 ]
+
 
 phpstan:
   stage: test
-  image: grifart/php8.5-with-all-modules-and-various-tools
-  dependencies: [ install.php85 ]
+  image: grifart/php8.6-with-all-modules-and-various-tools
+  dependencies: [ install.php86 ]
   script: composer run phpstan
 
 
 linter:
   stage: test
-  image: grifart/php8.5-with-all-modules-and-various-tools
-  dependencies: [ install.php85 ]
+  image: grifart/php8.6-with-all-modules-and-various-tools
+  dependencies: [ install.php86 ]
   script: composer run syntax-check
